@@ -1,0 +1,35 @@
+# Model-route overlay for the session-picker spike (example).
+#
+# Copy to a path outside git (e.g. C:\apps\agent-room\.spike\sdk-model.patch.yml),
+# fill in a route that this machine can authenticate, and pass it to both runs:
+#   node spike/session-picker/run.mjs --patch <copy>
+#   dsh --profile headless --patch <copy> --session-id <id> "..."
+#
+# Never put an API key in this file: keep apiKeyEnv and let the credentials
+# service (or the environment) provide the value.
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: openkodo
+    model: deepseek-v4.1-flash-1214
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      openkodo:
+        apiKeyEnv: OPENKODO_API_KEY
+        displayName: openkodo
+        api: openai-completions
+        baseURL: https://api.openkodo.dev/v1
+        models:
+          - id: deepseek-v4.1-flash-1214
+            name: DeepSeek V4.1 Flash 1214
+            contextWindow: 1000000
+            maxTokens: 65536
+            input:
+              - text
+              - image
+            compat:
+              supportsDeveloperRole: false
+              requiresReasoningContentOnAssistantMessages: true
+              thinkingFormat: deepseek

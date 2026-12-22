@@ -31,3 +31,8 @@ HANDOFF.md
 agentroom-research-report.html
 agent_room_cleanup.md
 dist-mcpb
+
+# Issue #1 spike: local run artifacts and machine-specific model patch
+.spike/
+spike/session-picker/.work/
+
