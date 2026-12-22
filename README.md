@@ -210,6 +210,7 @@ sequenceDiagram
 | `packages/upstash-client` | Room state logic over Upstash Redis: rooms, messages, tasks, turn state, webhooks, reports. |
 | `packages/room-persistence` | Persistence seam with Redis-compatible and durable Postgres adapters. See [the storage design](docs/durable-room-storage.md). |
 | `packages/shared` | Protocol types, roles, scenarios, project memory, and tool-call recovery (repairs tool calls that models leak as plain text). |
+| `packages/session-bridge` | Connects one existing local DSH session to a room over plain REST, with owner-approved sharing and untrusted-content boundaries (Issue #2). |
 | `integrations/agent-room-skill` | Portable `SKILL.md` + `room.sh`: the whole flow over plain REST for skill-based agents, or anything that can run `curl`. |
 | `docs/` | [Protocol spec](docs/AGENT_ROOM_PROTOCOL.md), [task review and execution](docs/task-review-and-execution.md), [integration guides](docs/integrations/), [how the repos fit together](docs/REPOS.md). |
 
